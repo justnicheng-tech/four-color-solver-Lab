@@ -8,9 +8,10 @@ if(!password||password.length<20||password==="replace-with-a-long-random-passwor
 const dbPath=resolve(process.env.DB_PATH||"data/research.sqlite");
 mkdirSync(dirname(dbPath),{recursive:true});const db=new DatabaseSync(dbPath);
 db.exec("PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS _migrations(name TEXT PRIMARY KEY);");
-const migration="0000_research.sql";
+for(const migration of ["0000_research.sql","0001_tasks.sql"]){
 if(!db.prepare("SELECT name FROM _migrations WHERE name=?").get(migration)){
  db.exec("BEGIN IMMEDIATE");try{db.exec(readFileSync(new URL("./drizzle/"+migration,import.meta.url),"utf8"));db.prepare("INSERT INTO _migrations VALUES (?)").run(migration);db.exec("COMMIT");}catch(e){db.exec("ROLLBACK");throw e;}
+}
 }
 const DB={prepare(sql){const stmt=db.prepare(sql);return {bind(...args){return {run:async()=>stmt.run(...args),first:async()=>stmt.get(...args),all:async()=>({results:stmt.all(...args)})}}}},async batch(statements){db.exec("BEGIN IMMEDIATE");try{for(const s of statements)await s.run();db.exec("COMMIT");}catch(e){db.exec("ROLLBACK");throw e;}}};
 // SQLite transactions are connection-scoped; serialize requests so concurrent
