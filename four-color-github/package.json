@@ -1,0 +1,16 @@
+{
+  "name": "four-color-research-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test.mjs",
+    "cf:dev": "npx wrangler@latest dev",
+    "cf:deploy": "npx wrangler@latest deploy",
+    "cf:migrate": "npx wrangler@latest d1 migrations apply DB --remote"
+  }
+}

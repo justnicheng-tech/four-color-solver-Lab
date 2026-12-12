@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "four-color-research": {
+      "command": "node",
+      "args": [
+        "ABSOLUTE_PATH_TO_REPO/mcp-stdio.mjs"
+      ],
+      "env": {
+        "RESEARCH_MCP_URL": "https://YOUR_DEPLOYED_HOST/mcp",
+        "RESEARCH_PASSWORD": "REPLACE_WITH_YOUR_REAL_PASSWORD"
+      }
+    }
+  }
+}
