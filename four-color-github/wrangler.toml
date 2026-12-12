@@ -6,6 +6,6 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "four-color-research"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_UUID"
+database_id = "f233739b-13cd-4be8-ac5c-2f8ee71411a2"
 migrations_dir = "drizzle"
 
