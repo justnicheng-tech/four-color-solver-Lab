@@ -15,7 +15,9 @@ async function signSession(secret,t){
 }
 async function authorized(req,secret,accessKey){
  if(!secret)return false;
- if(await matchSecret(req.headers.get("X-Research-Key")||accessKey,secret))return true;
+ const bearer = req.headers.get("Authorization")?.match(/^Bearer[ \t]+([^\s]+)$/i)?.[1];
+
+if(await matchSecret(req.headers.get("X-Research-Key")||bearer||accessKey,secret))return true;
  const session=req.headers.get("Cookie")?.match(/(?:^|;\s*)research_session=([^;]+)/)?.[1];
  if(!session)return false;
  const [t,sig]=session.split(".");if(!/^\d{13}$/.test(t)||Number(t)<=Date.now()||Number(t)>Date.now()+12*60*60*1000)return false;
